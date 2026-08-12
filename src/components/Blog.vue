@@ -111,6 +111,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import blogs from '../data/blogs.json'
+import { reportError } from '../utils/errors'
 
 // State
 const command = ref('')
@@ -126,6 +127,10 @@ const selectedSuggestionIndex = ref(0)
 const allTags = computed(() => {
   const tags = new Set()
   blogs.forEach(post => {
+    if (!Array.isArray(post.tags)) {
+      reportError('blog.allTags', new Error(`post "${post.title}" has no tags array`))
+      return
+    }
     post.tags.forEach(tag => tags.add(tag))
   })
   return Array.from(tags).sort()
@@ -250,7 +255,7 @@ const executeCommand = () => {
       selectedTags.value = []
       break
       
-    case 'search':
+    case 'search': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: search requires a keyword. Usage: search <keyword>']
         break
@@ -260,9 +265,10 @@ const executeCommand = () => {
       
       // Filter by search query and tags
       const searchResults = blogs.filter(post => {
-        const matchesQuery = fuzzySearch(post.title + ' ' + post.tags.join(' '), searchQuery) > 0
+        const postTags = Array.isArray(post.tags) ? post.tags : []
+        const matchesQuery = fuzzySearch(post.title + ' ' + postTags.join(' '), searchQuery) > 0
         const matchesTags = tagFilter.length === 0 || tagFilter.some(tag => 
-          post.tags.some(pt => pt.toLowerCase().includes(tag.toLowerCase()))
+          postTags.some(pt => pt.toLowerCase().includes(tag.toLowerCase()))
         )
         return matchesQuery && matchesTags
       })
@@ -277,15 +283,17 @@ const executeCommand = () => {
         selectedTags.value = tagFilter
       }
       break
+    }
       
-    case 'grep':
+    case 'grep': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: grep requires text to search. Usage: grep <text>']
         break
       }
       const grepQuery = parsed.args.join(' ')
       const grepResults = blogs.filter(post => {
-        const searchText = (post.title + ' ' + post.tags.join(' ') + ' ' + (post.description || '')).toLowerCase()
+        const postTags = Array.isArray(post.tags) ? post.tags : []
+        const searchText = (post.title + ' ' + postTags.join(' ') + ' ' + (post.description || '')).toLowerCase()
         return searchText.includes(grepQuery.toLowerCase())
       })
       
@@ -294,6 +302,7 @@ const executeCommand = () => {
         commandOutput.value.push(`${index + 1}. ${post.title}`)
       })
       break
+    }
       
     case 'clear':
       command.value = ''
@@ -430,18 +439,23 @@ const filteredBlogs = computed(() => {
   // Apply tag filter
   if (selectedTags.value.length > 0) {
     filtered = filtered.filter(post =>
-      selectedTags.value.some(tag => post.tags.includes(tag))
+      selectedTags.value.some(tag => Array.isArray(post.tags) && post.tags.includes(tag))
     )
   }
   
   // Sort by date (newest first)
   const parseDate = (dateStr) => {
+    if (typeof dateStr !== 'string' || !dateStr.trim()) {
+      reportError('blog.parseDate', new Error(`missing published date: ${JSON.stringify(dateStr)}`))
+      return new Date(0)
+    }
     if (dateStr.includes('May 2025')) return new Date('2025-05-01')
     const parts = dateStr.match(/(\w+)\s+(\d+),?\s+(\d+)/)
-    if (parts) {
-      const monthMap = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
+    const monthMap = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
+    if (parts && parts[1] in monthMap) {
       return new Date(parseInt(parts[3]), monthMap[parts[1]], parseInt(parts[2]))
     }
+    reportError('blog.parseDate', new Error(`unrecognized published date: ${dateStr}`))
     return new Date(0)
   }
   
