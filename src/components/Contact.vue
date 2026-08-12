@@ -14,79 +14,32 @@
         <div class="mb-4 text-green-500 text-sm">➜ Available contact methods:</div>
         
         <div class="space-y-3 font-mono">
-          <!-- Email -->
-          <div class="group flex items-center justify-between hover:bg-[#111] p-2 rounded transition-all">
+          <div
+            v-for="link in contactLinks"
+            :key="link.id"
+            class="group flex items-center justify-between hover:bg-[#111] p-2 rounded transition-all"
+          >
             <div class="flex items-center space-x-3">
-              <span class="text-green-600">📧</span>
+              <span class="text-green-600">{{ link.icon }}</span>
               <span class="text-green-400">$</span>
               <span class="text-green-300">contact</span>
-              <span class="text-green-500">--email</span>
+              <span class="text-green-500">{{ link.flag }}</span>
               <span class="text-green-400">→</span>
-              <a 
-                href="mailto:rebai.ahmed@outlook.com" 
+              <a
+                :href="link.href"
+                :target="link.external ? '_blank' : undefined"
+                :rel="link.external ? 'noopener noreferrer' : undefined"
                 class="text-green-200 hover:text-green-100 hover:underline transition-colors"
               >
-                rebai.ahmed@outlook.com
+                {{ link.display }}
               </a>
             </div>
             <button
-              @click="copyToClipboard('rebai.ahmed@outlook.com', 'email')"
               class="opacity-0 group-hover:opacity-100 transition-opacity text-green-500 hover:text-green-300 ml-4"
-              :title="copied.email ? 'Copied!' : 'Copy email'"
+              :title="copied[link.id] ? 'Copied!' : `Copy ${link.label.toLowerCase()}`"
+              @click="copyToClipboard(link.value, link.id)"
             >
-              {{ copied.email ? '✓' : '📋' }}
-            </button>
-          </div>
-
-          <!-- LinkedIn -->
-          <div class="group flex items-center justify-between hover:bg-[#111] p-2 rounded transition-all">
-            <div class="flex items-center space-x-3">
-              <span class="text-green-600">💼</span>
-              <span class="text-green-400">$</span>
-              <span class="text-green-300">contact</span>
-              <span class="text-green-500">--linkedin</span>
-              <span class="text-green-400">→</span>
-              <a 
-                href="https://www.linkedin.com/in/rebaiahmed/" 
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-green-200 hover:text-green-100 hover:underline transition-colors"
-              >
-                linkedin.com/in/rebaiahmed
-              </a>
-            </div>
-            <button
-              @click="copyToClipboard('https://www.linkedin.com/in/rebaiahmed/', 'linkedin')"
-              class="opacity-0 group-hover:opacity-100 transition-opacity text-green-500 hover:text-green-300 ml-4"
-              :title="copied.linkedin ? 'Copied!' : 'Copy link'"
-            >
-              {{ copied.linkedin ? '✓' : '📋' }}
-            </button>
-          </div>
-
-          <!-- Medium -->
-          <div class="group flex items-center justify-between hover:bg-[#111] p-2 rounded transition-all">
-            <div class="flex items-center space-x-3">
-              <span class="text-green-600">✍️</span>
-              <span class="text-green-400">$</span>
-              <span class="text-green-300">contact</span>
-              <span class="text-green-500">--medium</span>
-              <span class="text-green-400">→</span>
-              <a 
-                href="https://medium.com/@ahmedrebai" 
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-green-200 hover:text-green-100 hover:underline transition-colors"
-              >
-                medium.com/@ahmedrebai
-              </a>
-            </div>
-            <button
-              @click="copyToClipboard('https://medium.com/@ahmedrebai', 'medium')"
-              class="opacity-0 group-hover:opacity-100 transition-opacity text-green-500 hover:text-green-300 ml-4"
-              :title="copied.medium ? 'Copied!' : 'Copy link'"
-            >
-              {{ copied.medium ? '✓' : '📋' }}
+              {{ copied[link.id] ? '✓' : '📋' }}
             </button>
           </div>
         </div>
@@ -96,34 +49,34 @@
       <div class="bg-[#0a0a0a] border border-green-800 rounded-lg p-6 shadow-[0_0_20px_rgba(34,197,94,0.1)]">
         <div class="mb-4 text-green-500 text-sm">➜ Send a message:</div>
         
-        <form @submit.prevent="submitForm" class="space-y-4">
+        <form class="space-y-4" @submit.prevent="submitForm">
           <!-- Honeypot field (hidden from users, visible to bots) -->
           <input
-            type="text"
             v-model="honeypot"
+            type="text"
             name="botcheck"
             style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;"
             tabindex="-1"
             autocomplete="off"
-          />
+          >
 
           <input
-            type="text"
             v-model="name"
+            type="text"
             placeholder="➜ Who's reaching out?"
             :disabled="isLoading"
             required
             class="w-full bg-black border border-green-700 text-green-200 px-3 py-2 rounded focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          />
+          >
 
           <input
-            type="email"
             v-model="email"
+            type="email"
             placeholder="➜ Your email address (e.g. user@kernel.dev)"
             :disabled="isLoading"
             required
             class="w-full bg-black border border-green-700 text-green-200 px-3 py-2 rounded focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          />
+          >
 
           <textarea
             v-model="message"
@@ -162,6 +115,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { TERMINAL_CONTACT_LINKS } from '../data/socialLinks'
 
 // ⚠️ IMPORTANT: Replace this with your Web3Forms access key
 // Get your free access key from: https://web3forms.com
@@ -175,11 +129,10 @@ const isLoading = ref(false)
 const statusMessage = ref('')
 const statusMessageType = ref('') // 'success', 'error', 'loading'
 const isRateLimited = ref(false)
-const copied = ref({
-  email: false,
-  linkedin: false,
-  medium: false
-})
+const contactLinks = TERMINAL_CONTACT_LINKS
+const copied = ref(
+  Object.fromEntries(contactLinks.map((link) => [link.id, false]))
+)
 
 // Rate limiting: 30 seconds cooldown between submissions
 const RATE_LIMIT_COOLDOWN = 30000 // 30 seconds

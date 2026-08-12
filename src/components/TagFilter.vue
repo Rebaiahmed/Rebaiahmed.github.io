@@ -49,9 +49,10 @@
 <script setup>
 import { ref, computed } from 'vue';
 import projects from '../data/projects.json';
+import { collectTags, filterItemsByTags } from '../utils/tags';
 
 const selectedTag = ref(null);
-const availableTags = [...new Set(projects.flatMap(p => p.tags))];
+const availableTags = collectTags(projects);
 
 const filterByTag = tag => {
   selectedTag.value = tag;
@@ -61,11 +62,9 @@ const clearFilter = () => {
   selectedTag.value = null;
 };
 
-const filteredProjects = computed(() => {
-  return selectedTag.value
-    ? projects.filter(p => p.tags.includes(selectedTag.value))
-    : projects;
-});
+const filteredProjects = computed(() =>
+  filterItemsByTags(projects, selectedTag.value ? [selectedTag.value] : [])
+);
 </script>
 
 <style scoped>
