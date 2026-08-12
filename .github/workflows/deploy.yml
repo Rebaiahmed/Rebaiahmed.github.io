@@ -13,7 +13,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  pull-requests: write
 
 # Allow only one concurrent deployment, skipping this for PRs
 concurrency:
@@ -58,6 +57,8 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
       - name: Verify build output
         run: |
@@ -98,6 +99,8 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
       - name: Ensure .nojekyll exists
         run: |

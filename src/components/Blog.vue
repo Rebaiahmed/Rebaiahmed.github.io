@@ -250,7 +250,7 @@ const executeCommand = () => {
       selectedTags.value = []
       break
       
-    case 'search':
+    case 'search': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: search requires a keyword. Usage: search <keyword>']
         break
@@ -277,8 +277,9 @@ const executeCommand = () => {
         selectedTags.value = tagFilter
       }
       break
+    }
       
-    case 'grep':
+    case 'grep': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: grep requires text to search. Usage: grep <text>']
         break
@@ -294,6 +295,7 @@ const executeCommand = () => {
         commandOutput.value.push(`${index + 1}. ${post.title}`)
       })
       break
+    }
       
     case 'clear':
       command.value = ''

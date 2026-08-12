@@ -206,6 +206,29 @@ const filteredProjects = computed(() => {
   )
 })
 
+// Escape HTML special characters so untrusted text can never introduce markup
+const escapeHtml = (text) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
+// Only allow navigable, non-scripting URL schemes in rendered links
+const sanitizeUrl = (url) => {
+  const trimmed = url.trim()
+  // eslint-disable-next-line no-control-regex
+  const normalized = trimmed.replace(/[\u0000-\u0020]/g, '').toLowerCase()
+  if (/^(https?:|mailto:|#|\/|\.)/.test(normalized)) {
+    return escapeHtml(trimmed)
+  }
+  if (!/^[a-z][a-z0-9+.-]*:/.test(normalized)) {
+    return escapeHtml(trimmed)
+  }
+  return '#'
+}
+
 // Markdown renderer - preserves exact formatting
 const renderMarkdown = (markdown) => {
   if (!markdown || markdown === 'PLACEHOLDER_README_CONTENT') return ''
@@ -229,31 +252,20 @@ const renderMarkdown = (markdown) => {
   })
   
   // Escape HTML to prevent XSS
-  html = html
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+  html = escapeHtml(html)
   
   // Restore and format code blocks
   codeBlocks.forEach((block, idx) => {
     const placeholder = `__CODEBLOCK_${idx}__`
     const code = block.replace(/```/g, '').trim()
-    const escaped = code
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-    html = html.replace(placeholder, `<pre class="bg-[#000] border border-green-700 rounded p-3 my-3 overflow-x-auto"><code class="text-green-300 text-xs font-mono whitespace-pre">${escaped}</code></pre>`)
+    html = html.replace(placeholder, `<pre class="bg-[#000] border border-green-700 rounded p-3 my-3 overflow-x-auto"><code class="text-green-300 text-xs font-mono whitespace-pre">${escapeHtml(code)}</code></pre>`)
   })
   
   // Restore and format inline code
   inlineCodes.forEach((code, idx) => {
     const placeholder = `__INLINECODE_${idx}__`
     const codeContent = code.replace(/`/g, '')
-    const escaped = codeContent
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-    html = html.replace(placeholder, `<code class="bg-[#000] border border-green-800 px-1.5 py-0.5 rounded text-green-300 text-xs font-mono">${escaped}</code>`)
+    html = html.replace(placeholder, `<code class="bg-[#000] border border-green-800 px-1.5 py-0.5 rounded text-green-300 text-xs font-mono">${escapeHtml(codeContent)}</code>`)
   })
   
   // Headers (process in order from most specific to least)
@@ -266,11 +278,11 @@ const renderMarkdown = (markdown) => {
   html = html.replace(/^\*\*\*$/gim, '<hr class="border-green-800 my-4">')
   
   // Checklists (before regular lists)
-  html = html.replace(/^[\*\-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
-  html = html.replace(/^[\*\-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
   
   // Unordered lists
-  html = html.replace(/^[\*\-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
+  html = html.replace(/^[*-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
   
   // Ordered lists
   html = html.replace(/^\d+\. (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
@@ -284,7 +296,11 @@ const renderMarkdown = (markdown) => {
   })
   
   // Links
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">$1</a>')
+  html = html.replace(
+    /\[([^\]]+)\]\(([^)]+)\)/g,
+    (_match, text, url) =>
+      `<a href="${sanitizeUrl(url)}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">${text}</a>`
+  )
   
   // Bold (after links to avoid conflicts)
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="text-green-200 font-semibold">$1</strong>')
