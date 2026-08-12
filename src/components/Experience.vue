@@ -132,6 +132,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import experience from '../data/experience.json'
+import { reportError } from '../utils/errors'
 
 // State
 const expandedJobs = ref(new Set())
@@ -141,9 +142,13 @@ const selectedTech = ref('')
 
 // Get original index from experience array
 const getOriginalIndex = (job) => {
-  return experience.findIndex(e => 
+  const index = experience.findIndex(e => 
     e.company === job.company && e.role === job.role && e.start === job.start
   )
+  if (index === -1) {
+    reportError('experience.getOriginalIndex', new Error(`unknown entry: ${job.role} @ ${job.company}`))
+  }
+  return index
 }
 
 // Toggle expand/collapse
@@ -234,7 +239,7 @@ const executeCommand = () => {
       selectedTech.value = ''
       break
       
-    case 'open':
+    case 'open': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: open requires a company name. Usage: open <company>']
         break
@@ -249,27 +254,31 @@ const executeCommand = () => {
         // Scroll to element
         setTimeout(() => {
           const element = document.querySelector(`[data-job-index="${foundJob}"]`)
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' })
-            // Highlight briefly
-            element.classList.add('border-green-500', 'shadow-[0_0_20px_rgba(34,197,94,0.3)]')
-            setTimeout(() => {
-              element.classList.remove('border-green-500', 'shadow-[0_0_20px_rgba(34,197,94,0.3)]')
-            }, 2000)
+          if (!element) {
+            reportError('experience.open', new Error(`no rendered card for index ${foundJob}`))
+            commandOutput.value.push('Warning: entry is expanded but could not be scrolled into view')
+            return
           }
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          // Highlight briefly
+          element.classList.add('border-green-500', 'shadow-[0_0_20px_rgba(34,197,94,0.3)]')
+          setTimeout(() => {
+            element.classList.remove('border-green-500', 'shadow-[0_0_20px_rgba(34,197,94,0.3)]')
+          }, 2000)
         }, 100)
       } else {
         commandOutput.value = [`No experience found for: ${parsed.args.join(' ')}`]
       }
       break
+    }
       
-    case 'filter':
+    case 'filter': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: filter requires a tech name. Usage: filter <tech>']
         break
       }
       const techQuery = parsed.args.join(' ').toLowerCase()
-      const allTechs = experience.flatMap(job => job.tech)
+      const allTechs = experience.flatMap(job => Array.isArray(job.tech) ? job.tech : [])
       const matchingTech = allTechs.find(tech => 
         tech.toLowerCase().includes(techQuery)
       )
@@ -280,6 +289,7 @@ const executeCommand = () => {
         commandOutput.value = [`No tech found matching: ${parsed.args.join(' ')}`]
       }
       break
+    }
       
     case 'clear':
       clearFilters()
@@ -321,7 +331,7 @@ const filteredExperience = computed(() => {
   
   if (selectedTech.value) {
     filtered = filtered.filter(job =>
-      job.tech.some(tech => tech === selectedTech.value)
+      Array.isArray(job.tech) && job.tech.some(tech => tech === selectedTech.value)
     )
   }
   
@@ -329,11 +339,16 @@ const filteredExperience = computed(() => {
   return filtered.sort((a, b) => {
     const parseDate = (dateStr) => {
       if (dateStr === 'Present') return new Date()
+      if (typeof dateStr !== 'string') {
+        reportError('experience.parseDate', new Error(`missing start date: ${JSON.stringify(dateStr)}`))
+        return new Date(0)
+      }
       const parts = dateStr.match(/(\w+)\s+(\d+)/)
-      if (parts) {
-        const monthMap = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
+      const monthMap = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
+      if (parts && parts[1] in monthMap) {
         return new Date(parseInt(parts[2]), monthMap[parts[1]], 1)
       }
+      reportError('experience.parseDate', new Error(`unrecognized start date: ${dateStr}`))
       return new Date(0)
     }
     const dateA = parseDate(a.start)

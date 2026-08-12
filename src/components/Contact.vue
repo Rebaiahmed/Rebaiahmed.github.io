@@ -162,6 +162,8 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { getErrorMessage, reportError } from '../utils/errors'
+import { readStorage, writeStorage } from '../utils/storage'
 
 // ⚠️ IMPORTANT: Replace this with your Web3Forms access key
 // Get your free access key from: https://web3forms.com
@@ -190,9 +192,14 @@ onMounted(() => {
 })
 
 const checkRateLimit = () => {
-  const lastSubmit = localStorage.getItem(RATE_LIMIT_KEY)
+  const lastSubmit = readStorage(RATE_LIMIT_KEY)
   if (lastSubmit) {
-    const timeSinceLastSubmit = Date.now() - parseInt(lastSubmit)
+    const lastSubmitAt = Number.parseInt(lastSubmit, 10)
+    if (Number.isNaN(lastSubmitAt)) {
+      reportError('contact.rateLimit', new Error(`invalid stored timestamp: ${lastSubmit}`))
+      return
+    }
+    const timeSinceLastSubmit = Date.now() - lastSubmitAt
     if (timeSinceLastSubmit < RATE_LIMIT_COOLDOWN) {
       isRateLimited.value = true
       const remainingTime = Math.ceil((RATE_LIMIT_COOLDOWN - timeSinceLastSubmit) / 1000)
@@ -201,7 +208,7 @@ const checkRateLimit = () => {
       
       // Update countdown
       const interval = setInterval(() => {
-        const timeLeft = Math.ceil((RATE_LIMIT_COOLDOWN - (Date.now() - parseInt(lastSubmit))) / 1000)
+        const timeLeft = Math.ceil((RATE_LIMIT_COOLDOWN - (Date.now() - lastSubmitAt)) / 1000)
         if (timeLeft > 0) {
           statusMessage.value = `error: rate limited. please wait ${timeLeft}s`
         } else {
@@ -227,13 +234,18 @@ const validateEmail = (email) => {
 
 const copyToClipboard = async (text, type) => {
   try {
+    if (!navigator.clipboard) {
+      throw new Error('clipboard api unavailable in this browser')
+    }
     await navigator.clipboard.writeText(text)
     copied.value[type] = true
     setTimeout(() => {
       copied.value[type] = false
     }, 2000)
-  } catch (err) {
-    console.error('Failed to copy:', err)
+  } catch (error) {
+    reportError('contact.copyToClipboard', error)
+    statusMessage.value = `error: could not copy ${type} (${getErrorMessage(error)})`
+    statusMessageType.value = 'error'
   }
 }
 
@@ -263,7 +275,6 @@ const submitForm = async () => {
 
   // Check honeypot (if filled, it's likely a bot)
   if (honeypot.value) {
-    // Silently fail for bots
     statusMessage.value = 'error: failed to send message'
     statusMessageType.value = 'error'
     return
@@ -273,7 +284,7 @@ const submitForm = async () => {
   if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
     statusMessage.value = 'error: web3forms access key not configured'
     statusMessageType.value = 'error'
-    console.error('⚠️ Web3Forms access key not configured! Please set WEB3FORMS_ACCESS_KEY in Contact.vue')
+    reportError('contact.submitForm', new Error('WEB3FORMS_ACCESS_KEY is not configured in Contact.vue'))
     return
   }
 
@@ -299,9 +310,18 @@ const submitForm = async () => {
       })
     })
 
-    const data = await response.json()
+    let data = null
+    try {
+      data = await response.json()
+    } catch (parseError) {
+      reportError('contact.submitForm.parseResponse', parseError)
+    }
 
-    if (response.ok && data.success) {
+    if (!response.ok) {
+      throw new Error(data?.message || `request failed with status ${response.status}`)
+    }
+
+    if (data?.success) {
       // Success - animate with delay like console printing
       await new Promise(resolve => setTimeout(resolve, 500))
       statusMessage.value = 'message sent successfully ✓'
@@ -313,8 +333,8 @@ const submitForm = async () => {
       message.value = ''
       honeypot.value = ''
 
-      // Set rate limit
-      localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString())
+      // Rate limiting degrades gracefully when storage is unavailable
+      writeStorage(RATE_LIMIT_KEY, Date.now().toString())
       isRateLimited.value = true
       
       // Clear success message after 5 seconds
@@ -328,13 +348,12 @@ const submitForm = async () => {
         isRateLimited.value = false
       }, RATE_LIMIT_COOLDOWN)
     } else {
-      // API returned error
-      throw new Error(data.message || 'Failed to send message')
+      // API returned 2xx without confirming delivery
+      throw new Error(data?.message || 'the form service did not confirm delivery')
     }
   } catch (error) {
-    // Network or other errors
-    console.error('Form submission error:', error)
-    statusMessage.value = `error: failed to send message`
+    reportError('contact.submitForm', error)
+    statusMessage.value = `error: failed to send message - ${getErrorMessage(error)}`
     statusMessageType.value = 'error'
   } finally {
     isLoading.value = false

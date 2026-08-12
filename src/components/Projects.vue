@@ -149,6 +149,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import projects from '../data/projects.json'
+import { reportError } from '../utils/errors'
 
 // State
 const selectedTags = ref([])
@@ -158,6 +159,10 @@ const expandedProjects = ref(new Set())
 const allTags = computed(() => {
   const tags = new Set()
   projects.forEach(project => {
+    if (!Array.isArray(project.tags)) {
+      reportError('projects.allTags', new Error(`project "${project.name}" has no tags array`))
+      return
+    }
     project.tags.forEach(tag => tags.add(tag))
   })
   return Array.from(tags).sort()
@@ -189,6 +194,10 @@ const toggleExpand = (projectName) => {
 
 // Get short description (first sentence or first 100 chars)
 const getShortDescription = (description) => {
+  if (typeof description !== 'string') {
+    reportError('projects.getShortDescription', new Error(`missing description: ${JSON.stringify(description)}`))
+    return ''
+  }
   const firstSentence = description.split('.')[0]
   if (firstSentence.length <= 100) {
     return firstSentence + (description.includes('.') ? '.' : '')
@@ -202,13 +211,26 @@ const filteredProjects = computed(() => {
     return projects
   }
   return projects.filter(project =>
-    selectedTags.value.some(tag => project.tags.includes(tag))
+    selectedTags.value.some(tag => Array.isArray(project.tags) && project.tags.includes(tag))
   )
 })
 
 // Markdown renderer - preserves exact formatting
 const renderMarkdown = (markdown) => {
+  try {
+    return markdownToHtml(markdown)
+  } catch (error) {
+    // A rendering failure must not take down the whole projects list
+    reportError('projects.renderMarkdown', error)
+    return '<p class="text-red-400 text-sm">error: could not render README for this project</p>'
+  }
+}
+
+const markdownToHtml = (markdown) => {
   if (!markdown || markdown === 'PLACEHOLDER_README_CONTENT') return ''
+  if (typeof markdown !== 'string') {
+    throw new TypeError(`expected README string, received ${typeof markdown}`)
+  }
   
   let html = markdown
   const codeBlocks = []
@@ -266,11 +288,11 @@ const renderMarkdown = (markdown) => {
   html = html.replace(/^\*\*\*$/gim, '<hr class="border-green-800 my-4">')
   
   // Checklists (before regular lists)
-  html = html.replace(/^[\*\-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
-  html = html.replace(/^[\*\-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
   
   // Unordered lists
-  html = html.replace(/^[\*\-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
+  html = html.replace(/^[*-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
   
   // Ordered lists
   html = html.replace(/^\d+\. (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')

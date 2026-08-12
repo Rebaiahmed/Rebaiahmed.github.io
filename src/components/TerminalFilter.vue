@@ -14,6 +14,8 @@
       </div>
     </div>
 
+    <p v-else-if="errorMessage" class="text-red-400 mt-2">{{ errorMessage }}</p>
+
     <p v-else class="text-green-700 italic mt-2">Try: ls skills, pwd frontend, pwd fullstack</p>
   </div>
 </template>
@@ -22,8 +24,8 @@
 import { ref, computed } from 'vue'
 
 const props = defineProps({
-  label: String,
-  data: Array
+  label: { type: String, required: true },
+  data: { type: Array, required: true }
 })
 
 const iconMap = {
@@ -48,7 +50,19 @@ const iconMap = {
   'NgRx': '📦'
 }
 
+const KNOWN_COMMANDS = ['ls skills', 'pwd fullstack', 'pwd frontend', 'pwd backend']
+
 const command = ref('')
+
+const errorMessage = computed(() => {
+  const cmd = command.value.trim().toLowerCase()
+  if (!cmd) return ''
+  if (KNOWN_COMMANDS.some(known => cmd.includes(known))) {
+    return `no results for '${cmd}'`
+  }
+  return `command not found: '${cmd}' - try: ${KNOWN_COMMANDS.join(', ')}`
+})
+
 const filtered = computed(() => {
   const cmd = command.value.toLowerCase()
   if (cmd.includes('pwd fullstack')) {
