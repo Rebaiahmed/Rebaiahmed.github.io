@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
@@ -27,5 +27,16 @@ export default defineConfig({
     },
     // Ensure proper chunk splitting
     chunkSizeWarningLimit: 1000
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    include: ['tests/**/*.spec.{js,ts}'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      include: ['src/**/*.{vue,ts}'],
+      exclude: ['src/main.ts']
+    }
   }
 })
