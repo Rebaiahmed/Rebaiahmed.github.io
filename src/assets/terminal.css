@@ -1,0 +1,20 @@
+/* Shared terminal-theme primitives used across the portfolio sections. */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.font-mono {
+  font-family: 'Courier New', Courier, monospace;
+}
