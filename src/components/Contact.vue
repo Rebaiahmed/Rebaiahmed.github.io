@@ -112,6 +112,7 @@
             v-model="name"
             placeholder="➜ Who's reaching out?"
             :disabled="isLoading"
+            :maxlength="MAX_NAME_LENGTH"
             required
             class="w-full bg-black border border-green-700 text-green-200 px-3 py-2 rounded focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           />
@@ -121,6 +122,7 @@
             v-model="email"
             placeholder="➜ Your email address (e.g. user@kernel.dev)"
             :disabled="isLoading"
+            :maxlength="MAX_EMAIL_LENGTH"
             required
             class="w-full bg-black border border-green-700 text-green-200 px-3 py-2 rounded focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           />
@@ -130,6 +132,7 @@
             placeholder="➜ Type your message like it's a terminal..."
             rows="4"
             :disabled="isLoading"
+            :maxlength="MAX_MESSAGE_LENGTH"
             required
             class="w-full bg-black border border-green-700 text-green-200 px-3 py-2 rounded focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
           ></textarea>
@@ -163,9 +166,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
-// ⚠️ IMPORTANT: Replace this with your Web3Forms access key
+// Access key is read from the build environment (see .env.example).
 // Get your free access key from: https://web3forms.com
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE'
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
 const name = ref('')
 const email = ref('')
@@ -180,6 +183,11 @@ const copied = ref({
   linkedin: false,
   medium: false
 })
+
+// Input length limits
+const MAX_NAME_LENGTH = 100
+const MAX_EMAIL_LENGTH = 254
+const MAX_MESSAGE_LENGTH = 2000
 
 // Rate limiting: 30 seconds cooldown between submissions
 const RATE_LIMIT_COOLDOWN = 30000 // 30 seconds
@@ -254,6 +262,17 @@ const submitForm = async () => {
     return
   }
 
+  // Validate input lengths
+  if (
+    name.value.trim().length > MAX_NAME_LENGTH ||
+    email.value.trim().length > MAX_EMAIL_LENGTH ||
+    message.value.trim().length > MAX_MESSAGE_LENGTH
+  ) {
+    statusMessage.value = 'error: input too long'
+    statusMessageType.value = 'error'
+    return
+  }
+
   // Validate email format
   if (!validateEmail(email.value)) {
     statusMessage.value = 'error: invalid email format'
@@ -270,10 +289,10 @@ const submitForm = async () => {
   }
 
   // Check if access key is configured
-  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
+  if (!WEB3FORMS_ACCESS_KEY) {
     statusMessage.value = 'error: web3forms access key not configured'
     statusMessageType.value = 'error'
-    console.error('⚠️ Web3Forms access key not configured! Please set WEB3FORMS_ACCESS_KEY in Contact.vue')
+    console.error('⚠️ Web3Forms access key not configured! Set VITE_WEB3FORMS_ACCESS_KEY in your build environment')
     return
   }
 

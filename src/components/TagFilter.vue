@@ -29,7 +29,7 @@
         >
           <strong>{{ project.name }}</strong>
           <p>{{ project.description }}</p>
-          <a :href="project.url" class="text-blue-500 underline" target="_blank">View Repo</a>
+          <a :href="project.url" class="text-blue-500 underline" target="_blank" rel="noopener noreferrer">View Repo</a>
           <div class="mt-2 text-xs">
             Tags:
             <span
