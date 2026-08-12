@@ -15,6 +15,12 @@ module.exports = {
   },
   overrides: [
     {
+      files: ['**/*.ts'],
+      parser: '@typescript-eslint/parser',
+      plugins: ['@typescript-eslint'],
+      extends: ['plugin:@typescript-eslint/recommended']
+    },
+    {
       files: ['tests/**/*.spec.js'],
       parserOptions: {
         ecmaVersion: 2022
