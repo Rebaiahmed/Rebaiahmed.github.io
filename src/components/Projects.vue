@@ -266,11 +266,11 @@ const renderMarkdown = (markdown) => {
   html = html.replace(/^\*\*\*$/gim, '<hr class="border-green-800 my-4">')
   
   // Checklists (before regular lists)
-  html = html.replace(/^[\*\-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
-  html = html.replace(/^[\*\-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[x\] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" checked disabled class="mr-2">$1</li>')
+  html = html.replace(/^[*-] \[ \] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1"><input type="checkbox" disabled class="mr-2">$1</li>')
   
   // Unordered lists
-  html = html.replace(/^[\*\-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
+  html = html.replace(/^[*-] (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
   
   // Ordered lists
   html = html.replace(/^\d+\. (.+)$/gim, '<li class="text-green-300 text-sm ml-4 mb-1">$1</li>')
