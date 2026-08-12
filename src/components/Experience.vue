@@ -234,7 +234,7 @@ const executeCommand = () => {
       selectedTech.value = ''
       break
       
-    case 'open':
+    case 'open': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: open requires a company name. Usage: open <company>']
         break
@@ -262,8 +262,9 @@ const executeCommand = () => {
         commandOutput.value = [`No experience found for: ${parsed.args.join(' ')}`]
       }
       break
+    }
       
-    case 'filter':
+    case 'filter': {
       if (parsed.args.length === 0) {
         commandOutput.value = ['Error: filter requires a tech name. Usage: filter <tech>']
         break
@@ -280,6 +281,7 @@ const executeCommand = () => {
         commandOutput.value = [`No tech found matching: ${parsed.args.join(' ')}`]
       }
       break
+    }
       
     case 'clear':
       clearFilters()
