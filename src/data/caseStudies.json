@@ -316,11 +316,64 @@
           "text": "What I like: Smart Repost really works. My ad gets many more views without me having to push it up myself every 2 hours. For private sellers like me, that is super helpful and saves time."
         }
       ]
+    },
+    "gallery": {
+      "title": "Customer dashboard",
+      "intro": "The web app where sellers manage everything. It works in German and English, in light and dark mode. Some pages are controlled by feature flags and are not switched on for everyone. The screenshots show the real interface with example data.",
+      "images": [
+        {
+          "src": "/projects/anzeigenboost-dashboard-ads.webp",
+          "width": 1332,
+          "height": 882,
+          "alt": "My Ads page: an ad with views, favourites and messages, next to repost, schedule and AI options",
+          "caption": "My Ads: numbers per ad, repost now or on a schedule, AI tools with their credit cost."
+        },
+        {
+          "src": "/projects/anzeigenboost-dashboard-market.webp",
+          "width": 1332,
+          "height": 1140,
+          "alt": "Market prices page: search rank, recommended price range and a table of comparable ads",
+          "caption": "Market prices: rank, usual price range and comparable ads."
+        },
+        {
+          "src": "/projects/anzeigenboost-dashboard-stats.webp",
+          "width": 1332,
+          "height": 684,
+          "alt": "Statistics page: totals for views, messages, reposts, credits, failed reposts and success rate",
+          "caption": "Statistics: views, messages, reposts, credits and success rate."
+        }
+      ],
+      "items": [
+        [
+          "My Ads",
+          "Search, sort and sync ads, repost them now or plan a schedule."
+        ],
+        [
+          "Ad history",
+          "Views, favourites, messages and price changes over time. Missing measurements stay visible as gaps."
+        ],
+        [
+          "Create with AI and drafts",
+          "Turn photos into an ad, edit it and save it as a draft."
+        ],
+        [
+          "Replies",
+          "Saved replies, or an AI draft that fits the buyer's message. The seller reviews it before sending."
+        ],
+        [
+          "Notifications",
+          "Tells the seller about failed reposts, an expired session and refunds."
+        ],
+        [
+          "News and roadmap",
+          "Release notes, feedback form and voting on what to build next."
+        ]
+      ]
     }
   },
   "flatradar": {
     "title": "FlatRadar",
-    "tagline": "A Telegram bot that watches the rental market and alerts people when a flat fits.",
+    "tagline": "A Telegram bot with its own dashboard that watches the rental market and alerts people when a flat fits.",
     "role": "Solo developer: bot, data pipeline, AI matching, landing page and operations. Started in May 2026.",
     "problem": "Good flats in German university cities are gone within hours. Searching several portals by hand is slow, and the same flat often appears on more than one of them.",
     "stats": [
@@ -374,6 +427,15 @@
           "AI scoring per user",
           "Telegram alert"
         ]
+      ],
+      [
+        "Application",
+        [
+          "Alert arrives",
+          "Choose a template or AI draft",
+          "Check and send",
+          "Track the status"
+        ]
       ]
     ],
     "stack": [
@@ -412,7 +474,175 @@
         "The collector sends finished batches over HTTP, and each service owns its own data."
       ]
     ],
-    "note": "Independent project, not affiliated with any listing portal."
+    "note": "Independent project, not affiliated with any listing portal.",
+    "gallery": {
+      "title": "Renter dashboard inside Telegram",
+      "intro": "A phone-sized web app that opens from the bot's menu. The screenshots show the real interface with example data.",
+      "phone": true,
+      "images": [
+        {
+          "src": "/projects/flatradar-app-alerts.webp",
+          "width": 780,
+          "height": 1560,
+          "alt": "Alerts tab: matching flats with price, size, area and match score",
+          "caption": "Alerts: every match with its score."
+        },
+        {
+          "src": "/projects/flatradar-app-map.webp",
+          "width": 780,
+          "height": 1560,
+          "alt": "Map tab: city map with the number of matches per area and local rent figures",
+          "caption": "Map: matches, rent per m² and time online by area."
+        },
+        {
+          "src": "/projects/flatradar-app-applications.webp",
+          "width": 780,
+          "height": 1560,
+          "alt": "Applications tab: list of applications with their status",
+          "caption": "Applications: from sent to viewing."
+        }
+      ],
+      "items": [
+        [
+          "Applications",
+          "Write to the landlord from a saved template or an AI draft, then track the reply."
+        ],
+        [
+          "Area tips",
+          "Shows where most matches appear, where rent per m² is lowest and where flats go fastest."
+        ]
+      ]
+    },
+    "groups": [
+      [
+        "Smart helpers",
+        "For people looking for a flat",
+        [
+          [
+            "Describe it in your own words",
+            "One message such as “quiet room under €500 near the university” becomes search filters."
+          ],
+          [
+            "Scam warning",
+            "Fixed rules flag typical scams, such as a deposit before the viewing. An AI check covers less obvious cases."
+          ],
+          [
+            "Search coach",
+            "If someone gets no matches, it finds the filter that blocks the most flats and offers a one-tap fix."
+          ],
+          [
+            "Price drops",
+            "Reports when a flat the user already saw becomes cheaper."
+          ],
+          [
+            "Three languages",
+            "German, English and French."
+          ],
+          [
+            "Free trial and passes",
+            "Five trial days, then one match a day for free or a one-time pass that never renews by itself."
+          ]
+        ]
+      ],
+      [
+        "Running the service",
+        "For me as the operator",
+        [
+          [
+            "Daily summary",
+            "New and active users, stuck alerts, listings the AI could not read and people who blocked the bot, sent to Telegram."
+          ],
+          [
+            "Source checks",
+            "Notices when a listing source stops delivering or the AI budget runs low."
+          ],
+          [
+            "Admin dashboard",
+            "Shows the onboarding funnel, user groups over time and why people leave."
+          ],
+          [
+            "MCP server",
+            "Lets AI assistants search listings and read market statistics through four tools."
+          ]
+        ]
+      ]
+    ],
+    "architecture": [
+      [
+        "Users",
+        [
+          [
+            "Telegram bot",
+            "Onboarding, alerts, commands"
+          ],
+          [
+            "Telegram dashboard",
+            "Alerts, map, applications"
+          ],
+          [
+            "Agency dashboard",
+            "Rent map and price finder"
+          ]
+        ]
+      ],
+      [
+        "Bot service",
+        [
+          [
+            "Node.js and Express",
+            "Matching, notifications, scheduled jobs"
+          ],
+          [
+            "BullMQ and Redis",
+            "Queue for new listings"
+          ],
+          [
+            "SQLite",
+            "Listings, users, price history"
+          ]
+        ]
+      ],
+      [
+        "Services",
+        [
+          [
+            "Python collector",
+            "Reads eight listing sources"
+          ],
+          [
+            "OpenRouter",
+            "Six AI models as fallbacks"
+          ],
+          [
+            "Apify",
+            "One paid listing source"
+          ]
+        ]
+      ],
+      [
+        "Operations",
+        [
+          [
+            "Docker Compose",
+            "Runs all services"
+          ],
+          [
+            "GitHub Actions",
+            "Tests and deploys"
+          ],
+          [
+            "Telegram and Slack",
+            "Alerts and summaries"
+          ]
+        ]
+      ]
+    ],
+    "related": [
+      {
+        "to": "/projects/rent-price-map",
+        "label": "See the rent map and price finder for agencies, built on FlatRadar data"
+      }
+    ]
   },
   "rent-price-map": {
     "title": "Rent Price Map for Agencies",
