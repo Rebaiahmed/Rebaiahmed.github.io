@@ -1,34 +1,171 @@
 [
   {
-    "name": "NexusCommerce — Full-Stack E-Commerce & AI Microservices Platform",
-    "description": "A comprehensive full-stack e-commerce platform built with microservices architecture, featuring AI-powered recommendations, multi-database support, and cloud-native deployment on AWS with Kubernetes.",
-    "url": "https://github.com/Rebaiahmed/nexus-commerce",
-    "terminalHeader": "🧭 NexusCommerce",
-    "githubBadge": true,
-    "commands": [
-      "project open nexus-commerce",
-      "project logs nexus-commerce",
-      "project docs nexus-commerce"
+    "name": "AnzeigenBoost — Automatic Reposting for Classified Ads",
+    "slug": "anzeigenboost",
+    "description": "SaaS and browser extension that reposts classified ads automatically, even with the browser closed. Four apps in one TypeScript monorepo: extension, web app, API and automation worker, plus AI ad creation and Stripe billing.",
+    "terminalHeader": "🚀 AnzeigenBoost · live product",
+    "links": [
+      {
+        "label": "Visit website",
+        "icon": "🌐",
+        "url": "https://anzeigenboost.de"
+      },
+      {
+        "label": "Chrome Web Store",
+        "icon": "🧩",
+        "url": "https://chromewebstore.google.com/detail/noagiapohlenpolcbeghlmngalapbobe"
+      }
     ],
-    "readme": "PLACEHOLDER_README_CONTENT",
-    "tags": ["aws", "devops", "microservices", "ecommerce", "ai", "langchain", "openai", "kubernetes", "docker", "nestjs", "django", "spring-boot", "redis", "postgresql", "mongodb", "neo4j", "kafka", "ci-cd"]
+    "tags": [
+      "ai",
+      "llm",
+      "saas",
+      "chrome-extension",
+      "react",
+      "typescript",
+      "nestjs",
+      "firebase",
+      "playwright",
+      "stripe",
+      "ci-cd"
+    ]
+  },
+  {
+    "name": "FlatRadar — AI Flat-Hunting Bot for Telegram",
+    "slug": "flatradar",
+    "description": "Telegram bot that collects rental listings and alerts people when a flat matches their criteria. An LLM scores every listing, duplicates across portals are merged, and the same code base runs per city.",
+    "terminalHeader": "📡 FlatRadar · Telegram bot",
+    "links": [
+      {
+        "label": "Visit website",
+        "icon": "🌐",
+        "url": "https://flat-radar.de"
+      },
+      {
+        "label": "Open Telegram bot",
+        "icon": "💬",
+        "url": "https://t.me/aachen1ZimmerBot"
+      }
+    ],
+    "tags": [
+      "ai",
+      "llm",
+      "telegram-bot",
+      "nodejs",
+      "python",
+      "fastapi",
+      "playwright",
+      "redis",
+      "bullmq",
+      "docker"
+    ]
+  },
+  {
+    "name": "Rental Market Dashboard for Agencies — Rent Price Map",
+    "slug": "rent-price-map",
+    "description": "District rent map and price finder for real-estate agencies, built on FlatRadar market data. Includes comparable listings, a regression-based rent estimate, and PDF and CSV reports.",
+    "terminalHeader": "🗺️ Rent price map · interactive demo",
+    "links": [
+      {
+        "label": "Open sample dashboard",
+        "icon": "📊",
+        "url": "https://flat-radar.de/agency-demo.html"
+      }
+    ],
+    "tags": [
+      "data-viz",
+      "maps",
+      "react",
+      "recharts",
+      "nodejs",
+      "sqlite",
+      "websocket",
+      "real-estate"
+    ]
+  },
+  {
+    "name": "Market Intelligence Toolkit — AI Evaluation",
+    "url": "https://github.com/Rebaiahmed/kleinanzeigen-market-intelligence",
+    "description": "Open-source Python tools to measure AI price estimates and product matching. Reports MAE, MAPE, precision, recall and F1 on synthetic sample data, using only the standard library.",
+    "terminalHeader": "🧪 AI showcase",
+    "tags": [
+      "ai",
+      "ai-evaluation",
+      "python",
+      "open-source",
+      "data-analysis"
+    ]
+  },
+  {
+    "name": "PR GPT Reviewer — AI Code Review",
+    "url": "https://github.com/Rebaiahmed/pr-gpt-reviewer",
+    "description": "Bot that summarizes pull requests and posts AI review comments. Runs in GitHub Actions: it fetches the diff, sends it to OpenAI with a structured prompt and comments on the pull request.",
+    "terminalHeader": "🤖 AI showcase",
+    "tags": [
+      "ai",
+      "llm",
+      "openai",
+      "nestjs",
+      "github-actions",
+      "code-review"
+    ]
+  },
+  {
+    "name": "Marketplace MCP Server — Market Data for AI Agents",
+    "description": "MCP server that gives AI agents price benchmarks, listing ranks and deals in one call. Returns short computed answers instead of raw data. The repository is private.",
+    "terminalHeader": "🔌 AI showcase",
+    "tags": [
+      "ai",
+      "mcp",
+      "ai-agents",
+      "typescript",
+      "nodejs"
+    ]
   },
   {
     "name": "Terraform AWS EC2 POC (Beginner Friendly)",
     "description": "A simple Terraform project that creates a server on AWS EC2. The server runs Amazon Linux 2 and has Nginx installed. Terraform also makes an SSH key so you can log in. Good for beginners learning cloud and Terraform.",
     "url": "https://github.com/Rebaiahmed/terraform-aws-poc",
-    "tags": ["terraform", "aws", "ec2", "nginx", "infrastructure", "iac", "cloud", "beginner-friendly"]
+    "tags": [
+      "terraform",
+      "aws",
+      "ec2",
+      "nginx",
+      "infrastructure",
+      "iac",
+      "cloud",
+      "beginner-friendly"
+    ]
   },
   {
     "name": "Vue 3 + Vite + AWS S3 Deployment",
     "description": "This is a Vue 3 app built with Vite, deployed to AWS S3 and CloudFront using GitHub Actions.",
     "url": "https://github.com/Rebaiahmed/front-end-app-s3-aws",
-    "tags": ["vue", "vite", "aws", "s3", "cloudfront", "github-actions", "ci-cd", "frontend", "deployment"]
+    "tags": [
+      "vue",
+      "vite",
+      "aws",
+      "s3",
+      "cloudfront",
+      "github-actions",
+      "ci-cd",
+      "frontend",
+      "deployment"
+    ]
   },
   {
     "name": "NestJS + Docker + AWS EC2",
     "description": "A simple Proof of Concept backend app built with NestJS, containerized using Docker, and deployed to an AWS EC2 instance.",
     "url": "https://github.com/Rebaiahmed/aws-backend-deploy",
-    "tags": ["nestjs", "docker", "aws", "ec2", "backend", "containerization", "deployment", "poc"]
+    "tags": [
+      "nestjs",
+      "docker",
+      "aws",
+      "ec2",
+      "backend",
+      "containerization",
+      "deployment",
+      "poc"
+    ]
   }
 ]

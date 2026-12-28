@@ -1,0 +1,327 @@
+{
+  "anzeigenboost": {
+    "title": "AnzeigenBoost",
+    "tagline": "Automatic reposting for classified ads on Kleinanzeigen.de, even when the browser is closed.",
+    "role": "Solo founder and full-stack developer: product, architecture, code, deployment and marketing. Started in May 2026.",
+    "problem": "Ads sink in the search results over time. Reposting by hand means typing everything again, uploading the photos again and choosing the category again. Sellers with many ads repeat this constantly.",
+    "stats": [
+      [
+        "4",
+        "apps in one monorepo"
+      ],
+      [
+        "1,000+",
+        "commits"
+      ],
+      [
+        "110+",
+        "automated test files"
+      ],
+      [
+        "15",
+        "scheduled jobs"
+      ]
+    ],
+    "media": [
+      {
+        "src": "/projects/ai-ad-create.mp4",
+        "poster": "/projects/ai-ad-create.jpg",
+        "caption": "Creating an ad from photos with AI"
+      },
+      {
+        "src": "/projects/bundles.mp4",
+        "poster": "/projects/bundles.jpg",
+        "caption": "AI bundle suggestions"
+      }
+    ],
+    "features": [
+      [
+        "Automatic repost",
+        "Scheduled per ad. The extension runs it in the user's browser. If the browser is closed, a server worker takes over."
+      ],
+      [
+        "Smart Repost",
+        "Targets busy times, waits at least seven days between posts and rotates one small change each time: title, photo order or price."
+      ],
+      [
+        "AI ad creation",
+        "Turns photos into a title, description, category and price that the user reviews before posting."
+      ],
+      [
+        "Market tools",
+        "Search position checks, competitor tracking and price comparison."
+      ],
+      [
+        "Credits and billing",
+        "Stripe credit packs. Failures on our side are not charged."
+      ]
+    ],
+    "workflows": [
+      [
+        "Connect",
+        [
+          "Install extension",
+          "Give consent",
+          "Encrypt session (AES-256-GCM)",
+          "One-time token exchange",
+          "Dashboard login"
+        ]
+      ],
+      [
+        "Repost",
+        [
+          "Ad is due",
+          "Check limits, reserve credits",
+          "Lock the ad",
+          "Fill category, fields, photos",
+          "Publish and verify new ID",
+          "Delete old ad",
+          "Confirm or refund credits"
+        ]
+      ],
+      [
+        "Fallback",
+        [
+          "Extension runs at the due time",
+          "Still due after about 15 minutes?",
+          "Server worker runs it"
+        ]
+      ],
+      [
+        "AI ad creation",
+        [
+          "Photos",
+          "Vision model",
+          "Validated JSON",
+          "Editable form",
+          "User review"
+        ]
+      ]
+    ],
+    "stack": [
+      [
+        "Extension",
+        "Manifest V3, React, TypeScript, Vite. Chrome and Firefox builds."
+      ],
+      [
+        "Web app",
+        "React 18, TypeScript, Tailwind, TanStack Query, Zustand, i18next, Recharts"
+      ],
+      [
+        "API",
+        "NestJS, Firestore, JWT, Stripe, WebSocket, SSE, cron jobs"
+      ],
+      [
+        "Worker",
+        "Node.js, Express, Playwright"
+      ],
+      [
+        "AI",
+        "OpenRouter with a fallback chain: Gemini 2.5 Flash Lite, GPT-4o mini, Qwen3, DeepSeek"
+      ],
+      [
+        "Infrastructure",
+        "Hetzner VPS, PM2, nginx, GitHub Actions, health checks, Slack alerts"
+      ]
+    ],
+    "challenges": [
+      [
+        "Browser, server and manual reposts could post the same ad twice.",
+        "One atomic Firestore lock is shared by every repost path."
+      ],
+      [
+        "An ad must never be lost.",
+        "The new ad is published and verified before the old one is deleted. Unclear results are not retried automatically."
+      ],
+      [
+        "Billing has to be fair when a job fails halfway.",
+        "Credits are reserved, then confirmed or refunded. Repeated Stripe webhooks cannot credit twice."
+      ],
+      [
+        "Forms differ by category and can change at any time.",
+        "Category-specific form fillers, a failure taxonomy, dry-run tests and page-change monitoring."
+      ],
+      [
+        "AI quality can drop without anyone noticing.",
+        "Versioned prompts, evaluation datasets and a weekly automated evaluation."
+      ]
+    ],
+    "lessons": [
+      "General AI tools were easy for others to copy. Reliable reposting with the browser closed was the hard part, and the real value.",
+      "I built too many features before focusing on distribution. Next time I would validate one core feature first.",
+      "Building on another company's platform is a real risk: its rules, limits and pages can change at any time."
+    ],
+    "note": "Independent project, not affiliated with Kleinanzeigen."
+  },
+  "flatradar": {
+    "title": "FlatRadar",
+    "tagline": "A Telegram bot that watches the rental market and alerts people when a flat fits.",
+    "role": "Solo developer: bot, data pipeline, AI matching, landing page and operations. Started in May 2026.",
+    "problem": "Good flats in German university cities are gone within hours. Searching several portals by hand is slow, and the same flat often appears on more than one of them.",
+    "stats": [
+      [
+        "8",
+        "listing sources"
+      ],
+      [
+        "6",
+        "AI models in the fallback chain"
+      ],
+      [
+        "300+",
+        "automated tests"
+      ],
+      [
+        "2",
+        "cities configured"
+      ]
+    ],
+    "features": [
+      [
+        "Personal criteria",
+        "Users set budget, size, area and flat type in the Telegram chat."
+      ],
+      [
+        "AI match score",
+        "Each listing is scored against the user's criteria, with a short reason."
+      ],
+      [
+        "No duplicates",
+        "Listings are hashed and merged across portals."
+      ],
+      [
+        "Alert control",
+        "Users choose how often they are notified, instantly or in batches."
+      ],
+      [
+        "City configuration",
+        "A new city is mostly a config file. Darmstadt was added after Aachen."
+      ]
+    ],
+    "workflows": [
+      [
+        "Listing pipeline",
+        [
+          "Scheduled collection",
+          "Extract price, size, address",
+          "Remove duplicates",
+          "Queue in BullMQ",
+          "AI scoring per user",
+          "Telegram alert"
+        ]
+      ]
+    ],
+    "stack": [
+      [
+        "Bot",
+        "Node.js, grammY, Express, BullMQ, Redis"
+      ],
+      [
+        "Collector",
+        "Python, FastAPI, Playwright"
+      ],
+      [
+        "Data",
+        "SQLite with Prisma"
+      ],
+      [
+        "AI",
+        "OpenRouter, cached results and a six-model fallback chain"
+      ],
+      [
+        "Infrastructure",
+        "Docker Compose, nginx, GitHub Actions"
+      ]
+    ],
+    "challenges": [
+      [
+        "One AI provider going down would stop all alerts.",
+        "A fallback chain across several providers, plus rule-based extraction as a backup."
+      ],
+      [
+        "Scoring every listing for every user gets expensive.",
+        "Match results are cached and duplicates are removed before any AI call."
+      ],
+      [
+        "Two services writing to one database caused coupling.",
+        "The collector sends finished batches over HTTP, and each service owns its own data."
+      ]
+    ],
+    "note": "Independent project, not affiliated with any listing portal."
+  },
+  "rent-price-map": {
+    "title": "Rent Price Map for Agencies",
+    "tagline": "A district rent map and price finder built on FlatRadar market data.",
+    "role": "Solo developer: data model, statistics, dashboard and reports.",
+    "problem": "Small agencies often set rents by gut feeling. They need to know what similar flats in the same district are listed for, and how reliable that number is.",
+    "demo": "rent-map",
+    "features": [
+      [
+        "District map",
+        "Colours each district by median rent, rent per m², time on market or active listings."
+      ],
+      [
+        "Rent finder",
+        "Recommends an asking rent with a price range and comparable listings."
+      ],
+      [
+        "Honest numbers",
+        "Districts with too few listings are hatched instead of showing a misleading value."
+      ],
+      [
+        "Reports",
+        "PDF for property owners and CSV export."
+      ],
+      [
+        "Live feed",
+        "New listings appear through a WebSocket connection. German and English interface."
+      ]
+    ],
+    "workflows": [
+      [
+        "Rent estimate",
+        [
+          "Enter flat details",
+          "Find similar listings (±20% size)",
+          "Too few? Add neighbouring districts",
+          "Regression on size, year and features",
+          "Range and comparables",
+          "PDF for the owner"
+        ]
+      ]
+    ],
+    "stack": [
+      [
+        "Dashboard",
+        "React 18, Vite, Recharts, custom SVG map"
+      ],
+      [
+        "API",
+        "Node.js, Express, WebSocket, agency accounts"
+      ],
+      [
+        "Statistics",
+        "Ridge regression on log rent, medians and percentiles, written in plain JavaScript"
+      ],
+      [
+        "Data",
+        "SQLite listing history with price snapshots"
+      ]
+    ],
+    "challenges": [
+      [
+        "Small samples produce confident-looking nonsense.",
+        "Minimum sample sizes everywhere, and a clear hatch pattern when data is thin."
+      ],
+      [
+        "Listings contain messy location text.",
+        "A postcode and place-name resolver maps every listing to one of seven city districts."
+      ],
+      [
+        "Market data must not expose people.",
+        "Exports use a strict column allowlist: no contacts, no user data."
+      ]
+    ],
+    "note": "All figures use asking rents, not signed contracts."
+  }
+}
