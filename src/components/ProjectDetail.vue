@@ -55,6 +55,33 @@
           </li>
         </ul>
 
+        <template v-for="[name, audience, items] in study.groups" :key="name">
+          <h3>{{ name }}</h3>
+          <p class="text-xs text-green-500 mb-3">{{ audience }}</p>
+          <dl class="grid md:grid-cols-2 gap-3">
+            <div v-for="[item, text] in items" :key="item" class="border border-green-800 rounded p-3 bg-[#0a0a0a]">
+              <dt class="text-sm font-bold text-green-200">{{ item }}</dt>
+              <dd class="text mt-1">{{ text }}</dd>
+            </div>
+          </dl>
+        </template>
+
+        <template v-if="study.architecture">
+          <h3>Architecture</h3>
+          <div v-for="([layer, parts], i) in study.architecture" :key="layer">
+            <p v-if="i" class="text-center text-green-600 leading-6" aria-hidden="true">↕</p>
+            <div class="border border-green-900 rounded p-3">
+              <h4 class="text-xs text-green-500 mb-2">{{ layer }}</h4>
+              <ul class="flex flex-wrap gap-2">
+                <li v-for="[part, job] in parts" :key="part" class="flex-1 basis-40 border border-green-700 rounded px-3 py-2 bg-[#0a0a0a]">
+                  <span class="block text-sm text-green-200">{{ part }}</span>
+                  <span class="block text-xs text-green-500">{{ job }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </template>
+
         <h3>How it works</h3>
         <div v-for="[name, steps] in study.workflows" :key="name" class="mb-5">
           <h4 class="text-sm text-green-500 mb-2">$ {{ name }}</h4>
@@ -81,6 +108,21 @@
             <p class="text-green-300 mt-2">{{ solution }}</p>
           </div>
         </div>
+
+        <template v-if="study.reviews">
+          <h3>Customer reviews</h3>
+          <p class="text mb-3">
+            {{ study.reviews.summary }}
+            <a :href="study.reviews.url" target="_blank" rel="noopener noreferrer" class="underline hover:text-green-200">See all reviews</a>
+          </p>
+          <div class="grid md:grid-cols-2 gap-3">
+            <figure v-for="review in study.reviews.items" :key="review.author" class="border border-green-800 rounded p-3 bg-[#0a0a0a]">
+              <p role="img" :aria-label="`${review.stars} out of 5 stars`" class="text-yellow-300">{{ '★'.repeat(review.stars) }}{{ '☆'.repeat(5 - review.stars) }}</p>
+              <blockquote class="text mt-1">“{{ review.text }}”</blockquote>
+              <figcaption class="text-xs text-green-500 mt-2">{{ review.author }}</figcaption>
+            </figure>
+          </div>
+        </template>
 
         <template v-if="study.lessons">
           <h3>What I learned</h3>
