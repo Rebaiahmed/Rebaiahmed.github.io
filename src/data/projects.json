@@ -84,6 +84,53 @@
     ]
   },
   {
+    "name": "Adnan & Lina — Bilingual Picture Book Website",
+    "slug": "adnan-lina",
+    "description": "Website for my German and Tunisian Arabic picture book. 112 word cards with pictures and audio, a word game, and a QR code for every word that links the printed book to its sound.",
+    "terminalHeader": "📖 Own product · live",
+    "links": [
+      {
+        "label": "Open the website",
+        "icon": "🌐",
+        "url": "https://adnan-und-lina.netlify.app"
+      }
+    ],
+    "tags": [
+      "astro",
+      "typescript",
+      "i18n",
+      "accessibility",
+      "ai",
+      "education",
+      "netlify"
+    ]
+  },
+  {
+    "name": "Kleinanzeigen Seller Toolkit — Open Source",
+    "slug": "seller-toolkit",
+    "description": "Three free browser tools for private sellers: a rough price calculator, editable reply templates and an ad checklist. No account, no tracking and no server.",
+    "terminalHeader": "🧰 Open source · live",
+    "links": [
+      {
+        "label": "Open the tools",
+        "icon": "🌐",
+        "url": "https://rebaiahmed.github.io/kleinanzeigen-seller-toolkit/"
+      },
+      {
+        "label": "View code",
+        "icon": "💻",
+        "url": "https://github.com/Rebaiahmed/kleinanzeigen-seller-toolkit"
+      }
+    ],
+    "tags": [
+      "typescript",
+      "vite",
+      "open-source",
+      "github-actions",
+      "privacy"
+    ]
+  },
+  {
     "name": "Market Intelligence Toolkit — AI Evaluation",
     "url": "https://github.com/Rebaiahmed/kleinanzeigen-market-intelligence",
     "description": "Open-source Python tools to measure AI price estimates and product matching. Reports MAE, MAPE, precision, recall and F1 on synthetic sample data, using only the standard library.",
