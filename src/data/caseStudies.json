@@ -96,6 +96,17 @@
           "Editable form",
           "User review"
         ]
+      ],
+      [
+        "Social media report",
+        [
+          "Monday schedule",
+          "Read public feeds and comments",
+          "Score with AI",
+          "Draft a reply",
+          "Send to Telegram",
+          "Human decides"
+        ]
       ]
     ],
     "stack": [
@@ -120,8 +131,12 @@
         "OpenRouter with a fallback chain: Gemini 2.5 Flash Lite, GPT-4o mini, Qwen3, DeepSeek"
       ],
       [
+        "Data",
+        "Apify actor, public RSS feeds, YouTube Data API"
+      ],
+      [
         "Infrastructure",
-        "Hetzner VPS, PM2, nginx, GitHub Actions, health checks, Slack alerts"
+        "Hetzner VPS, PM2, nginx, GitHub Actions, health checks, Slack and Telegram alerts"
       ]
     ],
     "challenges": [
@@ -151,7 +166,157 @@
       "I built too many features before focusing on distribution. Next time I would validate one core feature first.",
       "Building on another company's platform is a real risk: its rules, limits and pages can change at any time."
     ],
-    "note": "Independent project, not affiliated with Kleinanzeigen."
+    "note": "Independent project, not affiliated with Kleinanzeigen.",
+    "architecture": [
+      [
+        "Clients",
+        [
+          [
+            "Browser extension",
+            "Reposts in the user's own browser"
+          ],
+          [
+            "Web app",
+            "Dashboard, planning, market tools"
+          ]
+        ]
+      ],
+      [
+        "API",
+        [
+          [
+            "NestJS backend",
+            "Auth, credits, AI calls, 15 scheduled jobs"
+          ]
+        ]
+      ],
+      [
+        "Services",
+        [
+          [
+            "Playwright worker",
+            "Server-side reposts and page checks"
+          ],
+          [
+            "Firestore",
+            "Users, ads, locks, logs"
+          ],
+          [
+            "OpenRouter",
+            "AI models with fallbacks"
+          ],
+          [
+            "Apify actor",
+            "Price benchmark and search position"
+          ],
+          [
+            "Stripe",
+            "Credit packs"
+          ]
+        ]
+      ],
+      [
+        "Operations",
+        [
+          [
+            "GitHub Actions",
+            "CI, deploys, weekly reports"
+          ],
+          [
+            "Telegram and Slack",
+            "Alerts and summaries"
+          ]
+        ]
+      ]
+    ],
+    "groups": [
+      [
+        "Competitor and market checks",
+        "For sellers",
+        [
+          [
+            "Price comparison",
+            "Finds comparable ads, filters out poor matches with AI and shows the middle price range instead of one misleading number."
+          ],
+          [
+            "Saved searches",
+            "Rechecked daily while active. The seller sees new and changed competitor ads."
+          ],
+          [
+            "Watchlist",
+            "Follow up to 10 competitor ads. An hourly job checks them within a fixed request budget and needs two answers at least 24 hours apart before it calls an ad gone."
+          ],
+          [
+            "Apify",
+            "I built my own Apify actor for price benchmarks and search position. It replaced a third-party actor that stopped working."
+          ]
+        ]
+      ],
+      [
+        "Alerts and production monitoring",
+        "For me as the operator",
+        [
+          [
+            "Daily Telegram summary",
+            "New and active users, actions, credits, AI cost, repost success, top failure reasons and feedback. If it does not arrive, that is a warning too."
+          ],
+          [
+            "AI call feed",
+            "Every AI feature, model, failure and estimated cost, grouped into one message per minute. Prompts and answers are never sent."
+          ],
+          [
+            "Uptime check",
+            "Tests the API and website every five minutes. An outage starts an automatic triage workflow."
+          ],
+          [
+            "Production logs",
+            "Failed reposts from the extension, API and worker are sorted into shared failure types on an admin dashboard. Failure screenshots are deleted after 30 days."
+          ],
+          [
+            "Kill switches",
+            "Feature flags turn single features off without a new release."
+          ]
+        ]
+      ],
+      [
+        "Automated weekly reports",
+        "Sent to Telegram every Monday",
+        [
+          [
+            "Social media report",
+            "Reads Reddit, Google News and YouTube comments, scores posts from sellers with a matching problem and drafts a reply. A human decides what to post."
+          ],
+          [
+            "Competitor digest",
+            "Compares rival pricing pages and store listings with the previous week and summarizes the changes."
+          ],
+          [
+            "Market research",
+            "Collects weekly marketplace figures by category."
+          ],
+          [
+            "AI evaluation",
+            "Runs fixed test sets against the prompts to catch quality drops."
+          ]
+        ]
+      ]
+    ],
+    "reviews": {
+      "summary": "Rated 4.3 out of 5 from 6 ratings in the Chrome Web Store (October 2026). Reviews are translated from German.",
+      "url": "https://chromewebstore.google.com/detail/noagiapohlenpolcbeghlmngalapbobe/reviews",
+      "items": [
+        {
+          "stars": 5,
+          "author": "Mohamed D., July 2026",
+          "text": "AnzeigenBoost is super easy to use and saves me a lot of time. Since I started using it, my ads get noticeably more views and more messages too. Really practical and effective."
+        },
+        {
+          "stars": 4,
+          "author": "Felizitas M., July 2026",
+          "text": "What I like: Smart Repost really works. My ad gets many more views without me having to push it up myself every 2 hours. For private sellers like me, that is super helpful and saves time."
+        }
+      ]
+    }
   },
   "flatradar": {
     "title": "FlatRadar",
