@@ -718,5 +718,278 @@
       ]
     ],
     "note": "All figures use asking rents, not signed contracts."
+  },
+  "adnan-lina": {
+    "title": "Adnan & Lina",
+    "tagline": "The website behind a picture book in German and Tunisian Arabic (Derja).",
+    "role": "Author and developer: story, website, audio and image pipeline, print files.",
+    "problem": "Children who grow up between two languages often hear Derja at home but rarely see it written down. A printed book also cannot say a word out loud. The website gives every word a picture, both spellings and a recording.",
+    "stats": [
+      [
+        "112",
+        "word cards online"
+      ],
+      [
+        "17",
+        "categories"
+      ],
+      [
+        "2",
+        "languages, with right-to-left layout"
+      ],
+      [
+        "0",
+        "databases or servers to run"
+      ]
+    ],
+    "gallery": {
+      "title": "The website",
+      "intro": "Screenshots of the live website.",
+      "images": [
+        {
+          "src": "/projects/adnan-lina-home.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Home page with Adnan and Lina at the airport",
+          "caption": "Home page in German."
+        },
+        {
+          "src": "/projects/adnan-lina-arabic.webp",
+          "width": 1400,
+          "height": 967,
+          "alt": "Arabic home page, mirrored from right to left",
+          "caption": "The same page in Tunisian Arabic, mirrored right to left."
+        },
+        {
+          "src": "/projects/adnan-lina-card.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Word card for suitcase with picture, both words, audio buttons and QR code",
+          "caption": "A word card: picture, both words, audio and QR code."
+        },
+        {
+          "src": "/projects/adnan-lina-game.webp",
+          "width": 1400,
+          "height": 967,
+          "alt": "Word game showing a picture and asking for the matching Derja word",
+          "caption": "Word game: six questions with pictures."
+        }
+      ],
+      "items": []
+    },
+    "features": [
+      [
+        "Word cards",
+        "Picture, German word, Derja in Arabic script, and a spelling that helps parents read it aloud."
+      ],
+      [
+        "QR codes",
+        "Each word and book page has its own code, so a scan in the printed book opens the right page."
+      ],
+      [
+        "Word game",
+        "Six quick questions made from the same cards."
+      ],
+      [
+        "Print files",
+        "Scripts create the QR sheet and a two-sided card deck as PDFs with bleed for a print shop."
+      ]
+    ],
+    "workflows": [
+      [
+        "Adding a new word",
+        [
+          "Add it to one JSON file",
+          "Cut the picture from a book scene",
+          "Generate both recordings",
+          "Author listens and approves",
+          "Build checks the entry",
+          "Page and QR code go live"
+        ]
+      ]
+    ],
+    "architecture": [
+      [
+        "Content",
+        [
+          [
+            "One JSON file",
+            "Every word, picture and recording"
+          ],
+          [
+            "Author approval",
+            "Unapproved audio is never shown"
+          ]
+        ]
+      ],
+      [
+        "Build",
+        [
+          [
+            "TypeScript scripts",
+            "Images, audio, QR codes and PDFs"
+          ],
+          [
+            "Zod checks",
+            "A wrong entry stops the build"
+          ]
+        ]
+      ],
+      [
+        "Website",
+        [
+          [
+            "Astro",
+            "Static pages in two languages"
+          ],
+          [
+            "Netlify",
+            "Hosting and contact form"
+          ]
+        ]
+      ]
+    ],
+    "stack": [
+      [
+        "Website",
+        "Astro, TypeScript, plain CSS"
+      ],
+      [
+        "Content checks",
+        "Zod schema, run on every build"
+      ],
+      [
+        "AI tools",
+        "ElevenLabs for voice drafts and Gemini for some card pictures, both approved by hand"
+      ],
+      [
+        "Print",
+        "QR codes as vector graphics, PDF card deck"
+      ],
+      [
+        "Hosting",
+        "Netlify"
+      ]
+    ],
+    "challenges": [
+      [
+        "A printed QR code can never be corrected.",
+        "Word IDs and the web address are fixed, and the print sheet carries a “do not print” banner until the address is approved."
+      ],
+      [
+        "AI voices can mispronounce Derja.",
+        "The recordings are drafts until the author has listened to them. Only approved audio appears on the website."
+      ],
+      [
+        "German reads left to right, Arabic right to left.",
+        "Both versions share the same components, and the layout mirrors itself."
+      ]
+    ],
+    "note": "The book itself is coming soon. Part 1 of the word cards has audio; part 2 is online without recordings for now."
+  },
+  "seller-toolkit": {
+    "title": "Kleinanzeigen Seller Toolkit",
+    "tagline": "Three small, free tools that help people sell second-hand items.",
+    "role": "Solo developer: idea, design, code and publishing.",
+    "problem": "Private sellers ask the same questions every time: what is a fair price, how do I answer a very low offer, and did I forget something in my ad? They should not need an account to get help with that.",
+    "stats": [
+      [
+        "3",
+        "free tools"
+      ],
+      [
+        "8",
+        "editable reply templates"
+      ],
+      [
+        "0",
+        "accounts, trackers or servers"
+      ]
+    ],
+    "gallery": {
+      "title": "The tools",
+      "intro": "Screenshots of the live website with example values.",
+      "images": [
+        {
+          "src": "/projects/seller-toolkit-price.webp",
+          "width": 1400,
+          "height": 967,
+          "alt": "Price calculator showing a range of 305 to 413 euros",
+          "caption": "Price calculator: a rough range, with the formula shown."
+        },
+        {
+          "src": "/projects/seller-toolkit-replies.webp",
+          "width": 1400,
+          "height": 967,
+          "alt": "Eight reply templates for typical buyer messages",
+          "caption": "Reply templates for typical buyer messages."
+        },
+        {
+          "src": "/projects/seller-toolkit-checklist.webp",
+          "width": 1400,
+          "height": 871,
+          "alt": "Ad checklist with three of six points done",
+          "caption": "Ad checklist with saved progress."
+        }
+      ],
+      "items": []
+    },
+    "features": [
+      [
+        "Price calculator",
+        "Estimates a range from purchase price, condition and age, and compares it with the price you want."
+      ],
+      [
+        "Reply templates",
+        "Eight polite German answers to edit and copy. You decide what to send."
+      ],
+      [
+        "Ad checklist",
+        "Six points to check before publishing. Progress stays in your browser."
+      ]
+    ],
+    "stack": [
+      [
+        "App",
+        "TypeScript and Vite, without a framework"
+      ],
+      [
+        "Tests",
+        "Node.js test runner for the price formula"
+      ],
+      [
+        "Publishing",
+        "GitHub Actions to GitHub Pages"
+      ]
+    ],
+    "challenges": [
+      [
+        "A simple formula can look like a market price.",
+        "The page shows the calculation, calls the result a rough range and tells people to compare real offers."
+      ],
+      [
+        "Visitors should not have to trust a server.",
+        "There is none. Prices and messages never leave the browser."
+      ]
+    ],
+    "related": [
+      {
+        "to": "/projects/anzeigenboost",
+        "label": "See AnzeigenBoost, the full product for sellers"
+      }
+    ],
+    "note": "Independent project, not affiliated with Kleinanzeigen GmbH.",
+    "workflows": [
+      [
+        "Price estimate",
+        [
+          "Enter purchase price, condition and age",
+          "The browser calculates a middle value",
+          "Range of 15% below and above",
+          "Compare with the price you want",
+          "Check real offers before publishing"
+        ]
+      ]
+    ]
   }
 }
