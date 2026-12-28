@@ -55,6 +55,24 @@
           </li>
         </ul>
 
+        <template v-if="study.gallery">
+          <h3>{{ study.gallery.title }}</h3>
+          <p class="text mb-3">{{ study.gallery.intro }}</p>
+          <div class="grid gap-4" :class="study.gallery.phone ? 'sm:grid-cols-3' : 'md:grid-cols-2'">
+            <figure v-for="image in study.gallery.images" :key="image.src">
+              <a :href="image.src" target="_blank" rel="noopener noreferrer">
+                <img :src="image.src" :alt="image.alt" :width="image.width" :height="image.height" loading="lazy" class="w-full h-auto border border-green-800 rounded" />
+              </a>
+              <figcaption class="text-xs text-green-500 mt-1">{{ image.caption }}</figcaption>
+            </figure>
+          </div>
+          <ul class="space-y-2 mt-4">
+            <li v-for="[item, text] in study.gallery.items" :key="item" class="text">
+              <strong class="text-green-200">{{ item }}:</strong> {{ text }}
+            </li>
+          </ul>
+        </template>
+
         <template v-for="[name, audience, items] in study.groups" :key="name">
           <h3>{{ name }}</h3>
           <p class="text-xs text-green-500 mb-3">{{ audience }}</p>
@@ -123,6 +141,10 @@
             </figure>
           </div>
         </template>
+
+        <p v-for="link in study.related" :key="link.to" class="text mt-6">
+          <RouterLink :to="link.to" class="underline hover:text-green-200">{{ link.label }} →</RouterLink>
+        </p>
 
         <template v-if="study.lessons">
           <h3>What I learned</h3>
