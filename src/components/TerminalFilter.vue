@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <p v-else class="text-green-700 italic mt-2">Try: ls skills, pwd frontend, pwd fullstack</p>
+    <p v-else class="text-green-700 italic mt-2">Try: ls skills, pwd ai, pwd frontend, pwd fullstack</p>
   </div>
 </template>
 
@@ -64,6 +64,11 @@ const filtered = computed(() => {
   if (cmd.includes('pwd backend')) {
     return props.data.filter(skill =>
       ['Node.js', 'NestJS', 'Express.js', 'MongoDB', 'PostgreSQL'].includes(skill)
+    )
+  }
+  if (cmd.includes('pwd ai')) {
+    return props.data.filter(skill =>
+      ['LLM Integration', 'OpenRouter', 'OpenAI API', 'Prompt Engineering', 'AI Evaluation', 'MCP Servers', 'Claude Code'].includes(skill)
     )
   }
   if (cmd.includes('ls skills')) {

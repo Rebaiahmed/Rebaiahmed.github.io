@@ -63,6 +63,23 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap gap-2 mb-3">
+            <RouterLink
+              v-if="project.slug"
+              :to="`/projects/${project.slug}`"
+              class="text-xs px-3 py-1.5 border border-green-500 rounded bg-green-800 hover:bg-green-700 transition-all text-white inline-flex items-center gap-1"
+            >
+              <span>📖</span> Read case study
+            </RouterLink>
+            <a
+              v-for="link in project.links"
+              :key="link.url"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs px-3 py-1.5 border border-green-700 rounded hover:bg-green-800 hover:border-green-500 transition-all text-green-300 inline-flex items-center gap-1"
+            >
+              <span>{{ link.icon }}</span> {{ link.label }}
+            </a>
             <a
               v-if="project.url"
               :href="project.url"

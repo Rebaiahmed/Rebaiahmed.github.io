@@ -1,29 +1,103 @@
 [
-  "Angular",
-  "Vue.js",
-  "TypeScript",
-  "RxJS",
-  "NgRx",
-  "Node.js",
-  "NestJS",
-  "Express.js",
-  "PostgreSQL",
-  "MongoDB",
-  "REST APIs",
-  "GraphQL",
-  "Cypress",
-  "Playwright",
-  "Jest",
-  "Storybook",
-  "Docker",
-  "CI/CD",
-  "GitHub Actions",
-  "Nx",
-  "Monorepos",
-  "OpenAPI",
-  "Agile",
-  "Mentoring",
-  "Git",
-  "Tailwind CSS",
-  "AWS"
+  {
+    "id": "ai",
+    "title": "🤖 AI Engineering",
+    "skills": [
+      "LLM Integration",
+      "OpenRouter",
+      "OpenAI API",
+      "Multi-Model Fallbacks",
+      "Prompt Engineering",
+      "Prompt Versioning",
+      "Structured JSON Output",
+      "Vision Models",
+      "AI Evaluation",
+      "LLM Cost Control",
+      "MCP Servers"
+    ]
+  },
+  {
+    "id": "coding",
+    "title": "⌨️ AI-Assisted Coding",
+    "skills": [
+      "Claude Code",
+      "AI Code Review",
+      "Agent Instructions & Workflows"
+    ]
+  },
+  {
+    "id": "frontend",
+    "title": "🎨 Frontend",
+    "skills": [
+      "Angular",
+      "Vue.js",
+      "React",
+      "TypeScript",
+      "RxJS",
+      "NgRx",
+      "Zustand",
+      "TanStack Query",
+      "Vite",
+      "Tailwind CSS",
+      "Storybook",
+      "Browser Extensions (MV3)"
+    ]
+  },
+  {
+    "id": "backend",
+    "title": "🧱 Backend & Data",
+    "skills": [
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "REST APIs",
+      "GraphQL",
+      "OpenAPI",
+      "WebSockets",
+      "PostgreSQL",
+      "MongoDB",
+      "Firestore",
+      "SQLite",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "Stripe"
+    ]
+  },
+  {
+    "id": "devops",
+    "title": "☁️ Cloud & DevOps",
+    "skills": [
+      "Docker",
+      "AWS",
+      "Terraform",
+      "nginx",
+      "CI/CD",
+      "GitHub Actions",
+      "Nx",
+      "Monorepos",
+      "Git"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "🧪 Testing & Automation",
+    "skills": [
+      "Playwright",
+      "Cypress",
+      "Jest",
+      "Vitest",
+      "Web Scraping"
+    ]
+  },
+  {
+    "id": "team",
+    "title": "🤝 Teamwork",
+    "skills": [
+      "Agile",
+      "Mentoring"
+    ]
+  }
 ]
