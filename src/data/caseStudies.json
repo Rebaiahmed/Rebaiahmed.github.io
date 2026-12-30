@@ -158,7 +158,7 @@
       ],
       [
         "AI quality can drop without anyone noticing.",
-        "Versioned prompts, evaluation datasets and a weekly automated evaluation."
+        "Versioned prompts, evaluation datasets and an automated evaluation workflow."
       ]
     ],
     "lessons": [
@@ -220,7 +220,7 @@
         [
           [
             "GitHub Actions",
-            "CI, deploys, weekly reports"
+            "CI, deploys, rollback, reports and tests"
           ],
           [
             "Telegram and Slack",
@@ -262,11 +262,15 @@
           ],
           [
             "AI call feed",
-            "Every AI feature, model, failure and estimated cost, grouped into one message per minute. Prompts and answers are never sent."
+            "Tracks every AI feature, model, failure and estimated cost, grouped by minute. By default only problems reach me. Prompts and answers are never sent."
           ],
           [
             "Uptime check",
             "Tests the API and website every five minutes. An outage starts an automatic triage workflow."
+          ],
+          [
+            "Automatic rollback",
+            "Every backend deployment ends with a health check. If it fails, the last working version is restored automatically and I get an alert."
           ],
           [
             "Production logs",
@@ -279,8 +283,8 @@
         ]
       ],
       [
-        "Automated weekly reports",
-        "Sent to Telegram every Monday",
+        "Automated reports and quality tests",
+        "Built as GitHub Actions workflows. The social media report runs every Monday, the others on demand.",
         [
           [
             "Social media report",
@@ -288,15 +292,23 @@
           ],
           [
             "Competitor digest",
-            "Compares rival pricing pages and store listings with the previous week and summarizes the changes."
+            "Compares rival pricing pages and store listings with the previous run and summarizes the changes."
           ],
           [
             "Market research",
-            "Collects weekly marketplace figures by category."
+            "Collects marketplace figures by category."
           ],
           [
             "AI evaluation",
             "Runs fixed test sets against the prompts to catch quality drops."
+          ],
+          [
+            "Category test",
+            "Measures on real public ads how often the repost engine picks the right category, with keywords and with AI."
+          ],
+          [
+            "Price test",
+            "A LangGraph multi-agent evaluation that replays the price engine on recorded ads. It also runs on pull requests that change the price engine."
           ]
         ]
       ]
